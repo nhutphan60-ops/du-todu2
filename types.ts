@@ -39,11 +39,17 @@ export interface CalculationInputs {
   foundationType: FoundationType;
   roofType: RoofType;
   
-  // Custom Pricing
+  // Construction Pricing
   roughPrice: number;
   finishingBasicPrice: number;
   finishingPremiumPrice: number;
   usePremiumFinishing: boolean;
+
+  // Design Pricing
+  architecturePrice: number; // Thiết kế kiến trúc
+  structuralPrice: number;   // Thiết kế kết cấu
+  mepPrice: number;          // Thiết kế MEP
+  interiorPrice: number;     // Thiết kế nội thất
 }
 
 export interface AreaBreakdownItem {
@@ -55,9 +61,24 @@ export interface AreaBreakdownItem {
   cost: number;
 }
 
+export interface DesignCostItem {
+  name: string;
+  area: number;
+  price: number;
+  cost: number;
+  note: string;
+}
+
 export interface CalculationResult {
   breakdown: AreaBreakdownItem[];
   totalConvertedArea: number;
   unitPrice: number;
-  totalCost: number;
+  constructionCost: number; // Renamed from totalCost to be specific
+
+  // Design results
+  designBreakdown: DesignCostItem[];
+  totalDesignCost: number;
+  
+  // Grand total
+  totalProjectCost: number;
 }
